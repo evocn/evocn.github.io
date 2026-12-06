@@ -1,29 +1,26 @@
 html {
-    --color-page:   #E8F8C1;
-    --color-text:   #000501;
-    --color-accent: #327345;
+    --color-page:   #FFF6D6;
+    --color-text:   #262626;
+    --color-accent: #3D3D3D;
 
-    overflow-x: hidden;
+    color-scheme: light dark;
     color:            var(--color-text);
     background-color: var(--color-page);
 }
-
-* {
-    text-decoration: none;
+@media (prefers-color-scheme: dark) {
+    html {
+        --color-page:   #1F1E1B;
+        --color-text:   #F3EBCB;
+        --color-accent: #E6DAAE;
+    }
 }
+
 body {
     margin: 0 auto;
-    padding: 0px 10px 50px 10px;
+    padding: 0 10px 50px;
     max-width: 800px;
 
-    font-family: Verdana, Arial, sans-serif; 
-    font-size: 100%;
-}
-h1 {
-    text-align: center;
-}
-h1, h2, h3, h4 {
-    font-family: ui-monospace, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", "Roboto Mono", "Oxygen Mono", "Ubuntu Monospace", "Source Code Pro", "Fira Mono", "Droid Sans Mono", "Courier New", monospace;
+    font-family: Verdana, Arial, sans-serif;
 }
 
 a       { color: var(--color-accent); }
@@ -37,19 +34,31 @@ img {
     max-width: 100%;
     height: auto;
 }
-audio {
-    width: 80%;
+
+header {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-top: 30px;
+}
+header img { width: 220px; }
+@media (max-width: 600px) {
+    header { flex-direction: column; }
+    header img { align-self: center; }
 }
 
-table, th, td {
-    border: 1px solid;
-    align: center;
+.buttons a {
+    text-decoration: none;
+    display: inline-block;
+    padding: 8px 20px;
+    margin: 0 8px 8px 0;
+    color: var(--color-page);
+    background: var(--color-accent);
 }
-th, td {
-    padding: 5px;
-    text-align: right;
-}
-table {
-    max-width: 80%;
-    margin: 0px auto;
-}
+.buttons a:hover { background: var(--color-text); }
+
+.list p { padding-left: 52px; text-indent: -52px; }
+.list img { width: 40px; height: 40px; vertical-align: middle; margin-right: 12px; }
+footer { margin-top: 40px; font-size: 13px; opacity: 0.6; }
+
+.list time { opacity: 0.4; white-space: nowrap; margin-left: 6px; }
